@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skull Rock — Rhythm Game</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="hud">
+      <div class="brand"><span>SKULL</span> <b>ROCK</b></div>
+      <div class="score-card">
+        <small>PLACAR</small>
+        <strong id="score">000000</strong>
+      </div>
+      <div class="combo-card">
+        <small>COMBO</small>
+        <strong><span id="combo">0</span>x</strong>
+        <small class="multiplier">MULTIPLICADOR <span id="multiplier">1x</span></small>
+      </div>
+      <div class="health-card" aria-label="Rockômetro">
+        <div class="skull-state" id="skullState"><span>☠</span></div>
+        <div class="health-track"><div id="healthFill" class="health-fill"></div></div>
+      </div>
+    </header>
+
+    <section class="stage" id="stage">
+      <div class="stage-glow"></div>
+      <div class="lanes" id="lanes">
+        <div class="lane" data-lane="0"><div class="lane-line"></div></div>
+        <div class="lane" data-lane="1"><div class="lane-line"></div></div>
+        <div class="lane" data-lane="2"><div class="lane-line"></div></div>
+        <div class="lane" data-lane="3"><div class="lane-line"></div></div>
+      </div>
+
+      <div class="target-zone" aria-label="Zona de acerto">
+        <button class="target" data-lane="0" aria-label="Tecla A"><span>A</span></button>
+        <button class="target" data-lane="1" aria-label="Tecla S"><span>S</span></button>
+        <button class="target" data-lane="2" aria-label="Tecla J"><span>J</span></button>
+        <button class="target" data-lane="3" aria-label="Tecla K"><span>K</span></button>
+      </div>
+
+      <div class="judgement" id="judgement">READY</div>
+
+      <div class="screen-overlay" id="startScreen">
+        <div class="overlay-card">
+          <div class="overlay-skull">☠</div>
+          <p class="eyebrow">O PALCO ESTÁ CHAMANDO</p>
+          <h1>SKULL <em>ROCK</em></h1>
+          <p>Acerte as notas no ritmo. Use <kbd>A</kbd> <kbd>S</kbd> <kbd>J</kbd> <kbd>K</kbd>.</p>
+          <button id="btn-iniciar" class="start-button">INICIAR SHOW</button>
+        </div>
+      </div>
+
+      <div class="screen-overlay hidden" id="gameOverScreen">
+        <div class="overlay-card">
+          <div class="overlay-skull">☠</div>
+          <p class="eyebrow">SHOW ENCERRADO</p>
+          <h1>FIM DE <em>JOGO</em></h1>
+          <p>Placar: <strong id="finalScore">0</strong></p>
+          <div class="result-stats">
+            <span>Máx. combo: <strong id="finalCombo">0</strong></span>
+            <span>Perfect: <strong id="finalPerfect">0</strong></span>
+            <span>Good: <strong id="finalGood">0</strong></span>
+            <span>Miss: <strong id="finalMiss">0</strong></span>
+            <span>Precisão: <strong id="finalAccuracy">0%</strong></span>
+          </div>
+          <button id="restartButton" class="start-button">TOCAR NOVAMENTE</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
